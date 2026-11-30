@@ -37,7 +37,7 @@ export async function generateSnapshot(
 
   // Replace "Sua Logo" placeholder in slide 8 with the actual donor logo
   html = html.replace(
-    /<div style="font-size:clamp\(12px,1\.1vw,15px\)[^"]*"[^>]*>Sua Logo<\/div>/,
+    /<div style="font-size:clamp\([^)]+\)[^"]*"[^>]*>Sua Logo<\/div>/,
     `<img src="${logoPath}" alt="${safeName}" style="max-width:96%; max-height:96px; object-fit:contain; display:block;">`
   )
 
