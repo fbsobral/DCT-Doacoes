@@ -18,6 +18,6 @@ export async function POST(
   await prisma.proposal.delete({ where: { id: params.id } })
 
   const proto = req.headers.get('x-forwarded-proto') ?? 'https'
-  const host = req.headers.get('x-forwarded-host') ?? req.headers.get('host') ?? 'localhost:3000'
-  return NextResponse.redirect(new URL('/admin', `${proto}://${host}`))
+  const fwdHost = req.headers.get('x-forwarded-host') ?? req.headers.get('host') ?? 'localhost:3000'
+  return NextResponse.redirect(new URL('/admin', `${proto}://${fwdHost}`))
 }
