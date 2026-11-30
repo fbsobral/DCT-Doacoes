@@ -34,5 +34,7 @@ export async function POST(
 
   await prisma.proposal.update({ where: { id: params.id }, data: { htmlSnapshot } })
 
-  return NextResponse.redirect(new URL('/admin', _req.url))
+  const proto = _req.headers.get('x-forwarded-proto') ?? 'https'
+  const host = _req.headers.get('x-forwarded-host') ?? _req.headers.get('host') ?? 'localhost:3000'
+  return NextResponse.redirect(new URL('/admin', `${proto}://${host}`))
 }
