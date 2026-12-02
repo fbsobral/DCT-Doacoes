@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { generateGenericSnapshot } from '@/lib/template'
+import { prisma } from '@/lib/prisma'
+import { DEFAULT_GOAL, DEFAULT_RAISED } from '@/lib/campaign'
 import puppeteer from 'puppeteer-core'
 import { PDFDocument } from 'pdf-lib'
 import { existsSync } from 'fs'
@@ -42,8 +44,14 @@ export async function GET(req: NextRequest) {
 
   try {
     const page = await browser.newPage()
-    await page.setViewport({ width: 1280, height: 720, deviceScaleFactor: 1 })
+    const campaign = await prisma.campaign.findUnique({ where: { id: 'main' } }).catch(() => null)
+    const campaignData = { goal: campaign?.goal ?? DEFAULT_GOAL, raised: campaign?.raised ?? DEFAULT_RAISED }
+    await page.setViewport({ width: 1280, height: 720, deviceScaleFactor: 2 })
     await page.setContent(html, { waitUntil: 'load', timeout: 30_000 })
+    await page.evaluate((c) => {
+      const w = window as unknown as { applyCampaign?: (d: { goal: number; raised: number }) => void }
+      w.applyCampaign?.(c)
+    }, campaignData)
     await page.evaluate(() =>
       document.fonts.ready.then(() => new Promise<void>((r) => setTimeout(r, 1000)))
     )
@@ -94,7 +102,7 @@ export async function GET(req: NextRequest) {
       await new Promise((r) => setTimeout(r, 300))
       const shot = await page.screenshot({
         type: 'jpeg',
-        quality: 92,
+        quality: 95,
         clip: { x: 0, y: 0, width: 1280, height: 720 },
       })
       screenshots.push(Buffer.from(shot))

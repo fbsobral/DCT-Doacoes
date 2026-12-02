@@ -1333,20 +1333,21 @@
 
 <script>
   (function() {
+    function applyCampaign(c) {
+      if (!c || !c.goal) return;
+      var fmt = function(n) { return n.toLocaleString('pt-BR'); };
+      var pct = Math.min(100, Math.round(c.raised / c.goal * 100));
+      document.getElementById('s1-progress-value').textContent = 'R$ ' + fmt(c.raised);
+      document.getElementById('s1-progress-goal').textContent = 'de R$ ' + fmt(c.goal);
+      document.getElementById('s1-progress-pct').textContent = pct + '%';
+      document.getElementById('s1-progress').hidden = false;
+      var circ = 2 * Math.PI * 34;
+      requestAnimationFrame(function() { document.getElementById('s1-ring-fill').style.strokeDashoffset = circ * (1 - pct / 100); });
+    }
+    window.applyCampaign = applyCampaign;
     fetch('/api/campaign', { cache: 'no-store' })
       .then(function(r) { return r.ok ? r.json() : null; })
-      .then(function(c) {
-        if (!c || !c.goal) return;
-        var fmt = function(n) { return n.toLocaleString('pt-BR'); };
-        var pct = Math.min(100, Math.round(c.raised / c.goal * 100));
-        document.getElementById('s1-progress-value').textContent = 'R$ ' + fmt(c.raised);
-        document.getElementById('s1-progress-goal').textContent = 'de R$ ' + fmt(c.goal);
-        document.getElementById('s1-progress-pct').textContent = pct + '%';
-        document.getElementById('s1-progress').hidden = false;
-        var circ = 2 * Math.PI * 34;
-        requestAnimationFrame(function() { document.getElementById('s1-ring-fill').style.strokeDashoffset = circ * (1 - pct / 100); });
-        if (window.syncMosaic) window.syncMosaic();
-      })
+      .then(applyCampaign)
       .catch(function() {});
   })();
 </script>
