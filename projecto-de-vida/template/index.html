@@ -124,11 +124,23 @@
   }
   .slide-1 .topbar-label { color: rgba(255,255,255,0.95); text-shadow: 0 1px 6px rgba(10,31,107,0.6); }
   .slide-1 p { max-width: 60.7ch; color: #fff; font-size: clamp(15.4px, 1.54vw, 18.2px); }
-  .s1-progress { margin: 24px 0 0; max-width: 60.7ch; font-size: clamp(15.4px, 1.54vw, 18.2px); }
+  .s1-progress {
+    margin: 24px 0 0; width: fit-content; max-width: 100%;
+    display: flex; align-items: center; gap: 20px;
+    padding: 16px 28px 16px 20px; border-radius: 14px;
+    background: rgba(23,84,217,0.35); border: 1px solid rgba(255,255,255,0.3);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  }
   .s1-progress[hidden] { display: none; }
-  .s1-progress-label { font-size: clamp(12px, 1vw, 14px); font-weight: 600; color: #fff; margin-bottom: 8px; display: flex; justify-content: space-between; gap: 12px; }
-  .s1-progress-track { height: 8px; border-radius: 99px; background: rgba(255,255,255,0.3); overflow: hidden; }
-  .s1-progress-fill { height: 100%; width: 0; border-radius: 99px; background: #FCC700; transition: width 0.8s ease; }
+  .s1-ring { position: relative; width: 76px; height: 76px; flex-shrink: 0; }
+  .s1-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+  .s1-ring circle { fill: none; stroke-width: 8; }
+  .s1-ring .track { stroke: rgba(255,255,255,0.28); }
+  .s1-ring .fill { stroke: #FCC700; stroke-linecap: round; transition: stroke-dashoffset 0.9s ease; }
+  .s1-ring span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 17px; color: #fff; }
+  .s1-progress-kicker { font-size: 12px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255,255,255,0.8); }
+  .s1-progress-value { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(30px, 3vw, 40px); font-weight: 700; line-height: 1.1; color: #fff; }
+  .s1-progress-goal { font-size: clamp(13px, 1.1vw, 16px); color: rgba(255,255,255,0.85); }
   .s1-mosaic {
     position: absolute; z-index: 1; pointer-events: none;
     right: calc(max(0px, (100% - 1280px) / 2) + clamp(28px, 5vw, 60px)); top: 110px; height: 60%;
@@ -438,8 +450,15 @@
       </div>
 
       <div class="s1-progress" id="s1-progress" hidden>
-        <div class="s1-progress-label"><span id="s1-progress-text"></span><span id="s1-progress-pct"></span></div>
-        <div class="s1-progress-track"><div class="s1-progress-fill" id="s1-progress-fill"></div></div>
+        <div class="s1-ring">
+          <svg viewBox="0 0 80 80"><circle class="track" cx="40" cy="40" r="34"/><circle class="fill" id="s1-ring-fill" cx="40" cy="40" r="34" stroke-dasharray="213.63" stroke-dashoffset="213.63"/></svg>
+          <span id="s1-progress-pct"></span>
+        </div>
+        <div>
+          <div class="s1-progress-kicker">Arrecadação</div>
+          <div class="s1-progress-value" id="s1-progress-value"></div>
+          <div class="s1-progress-goal" id="s1-progress-goal"></div>
+        </div>
       </div>
     </div>
   </div>
@@ -1317,12 +1336,12 @@
         if (!c || !c.goal) return;
         var fmt = function(n) { return n.toLocaleString('pt-BR'); };
         var pct = Math.min(100, Math.round(c.raised / c.goal * 100));
-        document.getElementById('s1-progress-text').textContent = c.raised > 0
-          ? 'R$ ' + fmt(c.raised) + ' de R$ ' + fmt(c.goal) + ' da meta'
-          : 'Meta: R$ ' + fmt(c.goal) + ' · seja o primeiro a apoiar';
-        document.getElementById('s1-progress-pct').textContent = c.raised > 0 ? pct + '%' : '';
+        document.getElementById('s1-progress-value').textContent = 'R$ ' + fmt(c.raised);
+        document.getElementById('s1-progress-goal').textContent = 'de R$ ' + fmt(c.goal);
+        document.getElementById('s1-progress-pct').textContent = pct + '%';
         document.getElementById('s1-progress').hidden = false;
-        requestAnimationFrame(function() { document.getElementById('s1-progress-fill').style.width = pct + '%'; });
+        var circ = 2 * Math.PI * 34;
+        requestAnimationFrame(function() { document.getElementById('s1-ring-fill').style.strokeDashoffset = circ * (1 - pct / 100); });
         if (window.syncMosaic) window.syncMosaic();
       })
       .catch(function() {});
@@ -1333,7 +1352,8 @@
     function syncMosaic() {
       var m = document.querySelector('.s1-mosaic');
       var first = document.querySelector('.slide-1 .moz-tag');
-      var last = document.querySelector('.slide-1 .btn-primary');
+      var prog = document.getElementById('s1-progress');
+      var last = prog && !prog.hidden ? prog : document.querySelector('.slide-1 .btn-primary');
       if (!m || !first || !last) return;
       var slide = m.parentElement.getBoundingClientRect();
       var top = first.getBoundingClientRect().top - slide.top;
