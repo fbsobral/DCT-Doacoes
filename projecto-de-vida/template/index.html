@@ -125,29 +125,29 @@
   .slide-1 .topbar-label { color: rgba(255,255,255,0.95); text-shadow: 0 1px 6px rgba(10,31,107,0.6); }
   .slide-1 p { max-width: 60.7ch; color: #fff; font-size: clamp(15.4px, 1.54vw, 18.2px); }
   .s1-progress {
-    position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 2;
-    display: flex; align-items: center; gap: 14px;
-    padding: 10px 14px; border-radius: 12px;
-    background: rgba(23,84,217,0.55); border: 1px solid rgba(255,255,255,0.35);
-    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    position: absolute; left: -48px; bottom: -30px; z-index: 3;
+    display: flex; align-items: center; gap: 16px;
+    padding: 14px 22px 14px 16px; border-radius: 16px;
+    background: #fff; border: 1px solid rgba(10,31,107,0.12);
+    box-shadow: 0 14px 36px rgba(0,0,0,0.4);
   }
   .s1-progress[hidden] { display: none; }
-  .s1-ring { position: relative; width: 58px; height: 58px; flex-shrink: 0; }
+  .s1-ring { position: relative; width: 68px; height: 68px; flex-shrink: 0; }
   .s1-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
   .s1-ring circle { fill: none; stroke-width: 8; }
-  .s1-ring .track { stroke: rgba(255,255,255,0.28); }
-  .s1-ring .fill { stroke: #FCC700; stroke-linecap: round; transition: stroke-dashoffset 0.9s ease; }
-  .s1-ring span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; color: #fff; }
-  .s1-progress-kicker { font-size: 10px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.8); }
-  .s1-progress-value { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(22px, 2.2vw, 30px); font-weight: 700; line-height: 1.1; color: #fff; }
-  .s1-progress-goal { font-size: 12px; color: rgba(255,255,255,0.85); }
+  .s1-ring .track { stroke: rgba(10,31,107,0.12); }
+  .s1-ring .fill { stroke: #1754D9; stroke-linecap: round; transition: stroke-dashoffset 0.9s ease; }
+  .s1-ring span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 16px; color: #0A1F6B; }
+  .s1-progress-kicker { font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(10,31,107,0.6); }
+  .s1-progress-value { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(26px, 2.6vw, 36px); font-weight: 700; line-height: 1.1; color: #0A1F6B; }
+  .s1-progress-goal { font-size: 13px; color: rgba(10,31,107,0.7); }
   .s1-mosaic {
     position: absolute; z-index: 1; pointer-events: none;
     right: calc(max(0px, (100% - 1280px) / 2) + clamp(28px, 5vw, 60px)); top: 110px; height: 60%;
     width: clamp(260px, 30vw, 440px);
     display: grid; grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; gap: 14px;
   }
-  .s1-mosaic > div { position: relative; border-radius: 12px; overflow: hidden; box-shadow: 0 8px 28px rgba(0,0,0,0.35); border: 5px solid rgba(255,255,255,0.4); }
+  .s1-mosaic > div:not(.s1-progress) { position: relative; border-radius: 12px; overflow: hidden; box-shadow: 0 8px 28px rgba(0,0,0,0.35); border: 5px solid rgba(255,255,255,0.4); }
   .s1-mosaic > div > span {
     position: absolute; left: 10px; bottom: 10px; z-index: 1;
     background: #fff; color: #0A1F6B;
@@ -416,18 +416,18 @@
   <div class="s1-mosaic">
     <div class="m1"><img src="assets/marracuene-1.jpg" alt="Marracuene" decoding="async"><span>Primeira escola a receber o Projecto de Vida · Nhongonhana</span></div>
     <div class="m4"><img src="assets/marracuene-4.jpg" alt="Marracuene" decoding="async"><span class="top">Comunidade que será impactada · Marracuene</span>
-      <div class="s1-progress" id="s1-progress" hidden>
-        <div class="s1-ring">
-          <svg viewBox="0 0 80 80"><circle class="track" cx="40" cy="40" r="34"/><circle class="fill" id="s1-ring-fill" cx="40" cy="40" r="34" stroke-dasharray="213.63" stroke-dashoffset="213.63"/></svg>
-          <span id="s1-progress-pct"></span>
-        </div>
-        <div>
-          <div class="s1-progress-kicker">Arrecadação</div>
-          <div class="s1-progress-value" id="s1-progress-value"></div>
-          <div class="s1-progress-goal" id="s1-progress-goal"></div>
-        </div>
-      </div>
     </div>
+    <div class="s1-progress" id="s1-progress" hidden>
+      <div class="s1-ring">
+        <svg viewBox="0 0 80 80"><circle class="track" cx="40" cy="40" r="34"/><circle class="fill" id="s1-ring-fill" cx="40" cy="40" r="34" stroke-dasharray="213.63" stroke-dashoffset="213.63"/></svg>
+        <span id="s1-progress-pct"></span>
+      </div>
+      <div>
+        <div class="s1-progress-kicker">Arrecadação</div>
+        <div class="s1-progress-value" id="s1-progress-value"></div>
+        <div class="s1-progress-goal" id="s1-progress-goal"></div>
+      </div>
+      </div>
   </div>
   <div class="wrapper">
     <div class="topbar">
