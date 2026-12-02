@@ -80,6 +80,11 @@ export async function generateGenericSnapshot(): Promise<string> {
     'O QUE SUA EMPRESA GANHA SENDO PARCEIRA?'
   )
 
+  html = html.replace(
+    /E <strong>\[EMPRESA\]<\/strong> pode fazer parte/,
+    'E <strong>a sua empresa</strong> pode fazer parte'
+  )
+
   // Clean up any remaining placeholders
   html = html.replace(/\[ARTIGO\]/g, 'A')
   html = html.replace(/\[artigo\]/g, 'a')
