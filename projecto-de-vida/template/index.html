@@ -108,25 +108,28 @@
   }
 
   /* ── Slide 1 ── */
-  .slide-1 {
-    background:
-      linear-gradient(to right,
-        rgba(10,31,107,0.95) 0%,
-        rgba(10,31,107,0.82) 38%,
-        rgba(10,31,107,0.45) 62%,
-        rgba(10,31,107,0.10) 80%,
-        transparent 100%
-      ),
-      url('assets/hero.jpg') center/cover no-repeat;
+  .slide-1::before {
+    content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    background: url('assets/hero.jpg') center/cover no-repeat;
+    transform: scaleX(-1);
+  }
+  .slide-1::after {
+    content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    background: linear-gradient(to right,
+      rgba(10,31,107,0.95) 0%,
+      rgba(10,31,107,0.82) 38%,
+      rgba(10,31,107,0.45) 62%,
+      rgba(10,31,107,0.10) 80%,
+      transparent 100%);
   }
   .slide-1 p { max-width: 64ch; }
   .s1-mosaic {
     position: absolute; z-index: 1; pointer-events: none;
-    right: clamp(28px, 5vw, 60px); top: 110px; height: 60%;
+    right: calc(max(0px, (100% - 1280px) / 2) + clamp(28px, 5vw, 60px)); top: 110px; height: 60%;
     width: clamp(260px, 30vw, 440px);
     display: grid; grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; gap: 14px;
   }
-  .s1-mosaic div { border-radius: 12px; overflow: hidden; box-shadow: 0 8px 28px rgba(0,0,0,0.35); border: 5px solid rgba(255,255,255,0.85); }
+  .s1-mosaic div { border-radius: 12px; overflow: hidden; box-shadow: 0 8px 28px rgba(0,0,0,0.35); border: 5px solid rgba(255,255,255,0.4); }
   .s1-mosaic img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .slide-1 .wrapper { position: relative; z-index: 2; }
   .slide-1 .content {
