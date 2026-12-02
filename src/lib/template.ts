@@ -81,7 +81,7 @@ export async function generateGenericSnapshot(): Promise<string> {
   )
 
   html = html.replace(
-    /E <strong>\[EMPRESA\]<\/strong> pode fazer parte/,
+    /E \[artigo\] <strong>\[EMPRESA\]<\/strong> pode fazer parte/,
     'E <strong>a sua empresa</strong> pode fazer parte'
   )
 
