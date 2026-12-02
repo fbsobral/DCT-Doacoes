@@ -1249,7 +1249,7 @@
 </nav>
 
 <script>
-  const slides   = Array.from(document.querySelectorAll('.slide'));
+  const slides   = Array.from(document.querySelectorAll('.slide')).filter(s => s.style.display !== 'none');
   const total    = slides.length;
   const progress = document.getElementById('progress');
   const dotsEl   = document.getElementById('nav-dots');
