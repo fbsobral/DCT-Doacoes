@@ -124,7 +124,7 @@
   }
   .slide-1 .topbar-label { color: rgba(255,255,255,0.95); text-shadow: 0 1px 6px rgba(10,31,107,0.6); }
   .slide-1 p { max-width: 60.7ch; color: #fff; font-size: clamp(15.4px, 1.54vw, 18.2px); }
-  .s1-progress { margin: 0 0 24px; max-width: 460px; }
+  .s1-progress { margin: 24px 0 0; max-width: 460px; }
   .s1-progress[hidden] { display: none; }
   .s1-progress-label { font-size: clamp(12px, 1vw, 14px); font-weight: 600; color: #fff; margin-bottom: 8px; display: flex; justify-content: space-between; gap: 12px; }
   .s1-progress-track { height: 8px; border-radius: 99px; background: rgba(255,255,255,0.3); overflow: hidden; }
@@ -428,11 +428,6 @@
 
       <p>O <strong>Projecto de Vida</strong> é o programa que muda isso: oferece orientação de vida e carreira para jovens da 11ª e 12ª classe em escolas públicas de Moçambique. Com R$ 340 [artigo] <strong>[EMPRESA]</strong> ajuda 1 jovem e já pode fazer parte dessa história.</p>
 
-      <div class="s1-progress" id="s1-progress" hidden>
-        <div class="s1-progress-label"><span id="s1-progress-text"></span><span id="s1-progress-pct"></span></div>
-        <div class="s1-progress-track"><div class="s1-progress-fill" id="s1-progress-fill"></div></div>
-      </div>
-
       <div>
         <a href="#" onclick="event.preventDefault(); goTo(1);" class="btn-primary">
           Saiba como apoiar
@@ -440,6 +435,11 @@
             <path d="M5 12h14M12 5l7 7-7 7"/>
           </svg>
         </a>
+      </div>
+
+      <div class="s1-progress" id="s1-progress" hidden>
+        <div class="s1-progress-label"><span id="s1-progress-text"></span><span id="s1-progress-pct"></span></div>
+        <div class="s1-progress-track"><div class="s1-progress-fill" id="s1-progress-fill"></div></div>
       </div>
     </div>
   </div>
@@ -1072,7 +1072,7 @@
 </div>
 
 <!-- Slide 8 -->
-<div class="slide slide-8">
+<div class="slide slide-8" data-slug="parceria" data-title="Slide · Parceria">
   <div class="wrapper">
     <div class="topbar">
       <div class="logo">
@@ -1114,71 +1114,71 @@
         <!-- Contrapartidas hero -->
         <div style="display:flex; flex-direction:column; gap:6px;">
           <!-- 2-column grid — 6 contrapartidas -->
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
 
             <!-- B: Conteúdo de marca -->
-            <div style="display:flex; gap:10px; align-items:flex-start; padding:10px 12px; border-radius:8px; background:rgba(255,255,255,0.06);">
-              <div style="width:32px; height:32px; border-radius:8px; background:rgba(255,255,255,0.1); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+            <div style="display:flex; gap:10px; align-items:flex-start; padding:18px 20px; border-radius:10px; background:rgba(255,255,255,0.06); align-items:center;">
+              <div style="width:44px; height:44px; border-radius:10px; background:rgba(255,255,255,0.1); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
               </div>
               <div>
-                <div style="font-size:clamp(13px,1.1vw,16px); font-weight:600; color:rgba(255,255,255,0.9); line-height:1.3;">Conteúdo de marca</div>
-                <div style="font-size:clamp(11px,1vw,14px); color:rgba(255,255,255,0.55); line-height:1.4; margin-top:2px;">Posts e reels sobre a parceria nas redes da DCT</div>
+                <div style="font-size:clamp(15px,1.45vw,21px); font-weight:600; color:rgba(255,255,255,0.9); line-height:1.3;">Conteúdo de marca</div>
+                <div style="font-size:clamp(13px,1.15vw,17px); color:rgba(255,255,255,0.8); line-height:1.4; margin-top:2px;">Posts e reels sobre a parceria nas redes da DCT</div>
               </div>
             </div>
 
             <!-- D: Pipeline de talentos -->
-            <div style="display:flex; gap:10px; align-items:flex-start; padding:10px 12px; border-radius:8px; background:rgba(255,255,255,0.06);">
-              <div style="width:32px; height:32px; border-radius:8px; background:rgba(255,255,255,0.1); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+            <div style="display:flex; gap:10px; align-items:flex-start; padding:18px 20px; border-radius:10px; background:rgba(255,255,255,0.06); align-items:center;">
+              <div style="width:44px; height:44px; border-radius:10px; background:rgba(255,255,255,0.1); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
               </div>
               <div>
-                <div style="font-size:clamp(13px,1.1vw,16px); font-weight:600; color:rgba(255,255,255,0.9); line-height:1.3;">Pipeline de talentos</div>
-                <div style="font-size:clamp(11px,1vw,14px); color:rgba(255,255,255,0.55); line-height:1.4; margin-top:2px;">Acesso direto aos formandos para recrutamento</div>
+                <div style="font-size:clamp(15px,1.45vw,21px); font-weight:600; color:rgba(255,255,255,0.9); line-height:1.3;">Pipeline de talentos</div>
+                <div style="font-size:clamp(13px,1.15vw,17px); color:rgba(255,255,255,0.8); line-height:1.4; margin-top:2px;">Acesso direto aos formandos para recrutamento</div>
               </div>
             </div>
 
             <!-- E: Colaborador como mentor -->
-            <div style="display:flex; gap:10px; align-items:flex-start; padding:10px 12px; border-radius:8px; background:rgba(255,255,255,0.06);">
-              <div style="width:32px; height:32px; border-radius:8px; background:rgba(255,255,255,0.1); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/><polyline points="16 11 17 13 21 9"/></svg>
+            <div style="display:flex; gap:10px; align-items:flex-start; padding:18px 20px; border-radius:10px; background:rgba(255,255,255,0.06); align-items:center;">
+              <div style="width:44px; height:44px; border-radius:10px; background:rgba(255,255,255,0.1); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/><polyline points="16 11 17 13 21 9"/></svg>
               </div>
               <div>
-                <div style="font-size:clamp(13px,1.1vw,16px); font-weight:600; color:rgba(255,255,255,0.9); line-height:1.3;">Colaborador como mentor</div>
-                <div style="font-size:clamp(11px,1vw,14px); color:rgba(255,255,255,0.55); line-height:1.4; margin-top:2px;">1 funcionário da empresa participa como mentor no programa</div>
+                <div style="font-size:clamp(15px,1.45vw,21px); font-weight:600; color:rgba(255,255,255,0.9); line-height:1.3;">Colaborador como mentor</div>
+                <div style="font-size:clamp(13px,1.15vw,17px); color:rgba(255,255,255,0.8); line-height:1.4; margin-top:2px;">1 funcionário da empresa participa como mentor no programa</div>
               </div>
             </div>
 
             <!-- G: Logo no material físico -->
-            <div style="display:flex; gap:10px; align-items:flex-start; padding:10px 12px; border-radius:8px; background:rgba(255,255,255,0.06);">
-              <div style="width:32px; height:32px; border-radius:8px; background:rgba(255,255,255,0.1); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+            <div style="display:flex; gap:10px; align-items:flex-start; padding:18px 20px; border-radius:10px; background:rgba(255,255,255,0.06); align-items:center;">
+              <div style="width:44px; height:44px; border-radius:10px; background:rgba(255,255,255,0.1); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
               </div>
               <div>
-                <div style="font-size:clamp(13px,1.1vw,16px); font-weight:600; color:rgba(255,255,255,0.9); line-height:1.3;">Logo nos materiais do programa</div>
-                <div style="font-size:clamp(11px,1vw,14px); color:rgba(255,255,255,0.55); line-height:1.4; margin-top:2px;">Camisetas, cadernos, banners, site, redes sociais e certificados</div>
+                <div style="font-size:clamp(15px,1.45vw,21px); font-weight:600; color:rgba(255,255,255,0.9); line-height:1.3;">Logo nos materiais do programa</div>
+                <div style="font-size:clamp(13px,1.15vw,17px); color:rgba(255,255,255,0.8); line-height:1.4; margin-top:2px;">Camisetas, cadernos, banners, site, redes sociais e certificados</div>
               </div>
             </div>
 
             <!-- A: Certificado de Impacto Social -->
-            <div style="display:flex; gap:10px; align-items:flex-start; padding:10px 12px; border-radius:8px; background:rgba(255,255,255,0.06);">
-              <div style="width:32px; height:32px; border-radius:8px; background:rgba(255,255,255,0.1); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+            <div style="display:flex; gap:10px; align-items:flex-start; padding:18px 20px; border-radius:10px; background:rgba(255,255,255,0.06); align-items:center;">
+              <div style="width:44px; height:44px; border-radius:10px; background:rgba(255,255,255,0.1); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
               </div>
               <div>
-                <div style="font-size:clamp(13px,1.1vw,16px); font-weight:600; color:rgba(255,255,255,0.9); line-height:1.3;">Certificado de Impacto Social</div>
-                <div style="font-size:clamp(11px,1vw,14px); color:rgba(255,255,255,0.55); line-height:1.4; margin-top:2px;">Documento para relatórios ESG e comunicação de impacto</div>
+                <div style="font-size:clamp(15px,1.45vw,21px); font-weight:600; color:rgba(255,255,255,0.9); line-height:1.3;">Certificado de Impacto Social</div>
+                <div style="font-size:clamp(13px,1.15vw,17px); color:rgba(255,255,255,0.8); line-height:1.4; margin-top:2px;">Documento para relatórios ESG e comunicação de impacto</div>
               </div>
             </div>
 
             <!-- H: Relatório personalizado -->
-            <div style="display:flex; gap:10px; align-items:flex-start; padding:10px 12px; border-radius:8px; background:rgba(255,255,255,0.06);">
-              <div style="width:32px; height:32px; border-radius:8px; background:rgba(255,255,255,0.1); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            <div style="display:flex; gap:10px; align-items:flex-start; padding:18px 20px; border-radius:10px; background:rgba(255,255,255,0.06); align-items:center;">
+              <div style="width:44px; height:44px; border-radius:10px; background:rgba(255,255,255,0.1); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
               </div>
               <div>
-                <div style="font-size:clamp(13px,1.1vw,16px); font-weight:600; color:rgba(255,255,255,0.9); line-height:1.3;">Relatório de impacto</div>
-                <div style="font-size:clamp(11px,1vw,14px); color:rgba(255,255,255,0.55); line-height:1.4; margin-top:2px;">Com fotos, dados e histórias dos jovens impactados</div>
+                <div style="font-size:clamp(15px,1.45vw,21px); font-weight:600; color:rgba(255,255,255,0.9); line-height:1.3;">Relatório de impacto</div>
+                <div style="font-size:clamp(13px,1.15vw,17px); color:rgba(255,255,255,0.8); line-height:1.4; margin-top:2px;">Com fotos, dados e histórias dos jovens impactados</div>
               </div>
             </div>
 
@@ -1186,44 +1186,7 @@
 
         </div>
 
-        <!-- ── Tabela compacta ── -->
-        <div style="padding-top:clamp(8px,1.2vh,14px); width:100%;">
-          <div style="font-size:clamp(10px,0.88vw,12px); font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:rgba(255,255,255,0.4); margin-bottom:7px;">Como contribuir</div>
-        <table style="width:100%; border-collapse:collapse; font-family:'Barlow',sans-serif; font-size:clamp(12px,1.05vw,15px);">
-          <thead>
-            <tr style="background:#1755D9;">
-              <th style="padding:9px 14px; text-align:left; color:#fff; font-weight:600; border-radius:6px 0 0 0;">Contribuindo com</th>
-              <th style="padding:9px 14px; text-align:center; color:#fff; font-weight:600; white-space:nowrap;">Valor</th>
-              <th style="padding:9px 14px; text-align:left; color:#fff; font-weight:600; border-radius:0 6px 0 0;">Impacto direto</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr style="background:rgba(255,255,255,0.08);">
-              <td style="padding:10px 14px; color:rgba(255,255,255,0.85);">Garante transporte de 1 voluntário por dia</td>
-              <td style="padding:10px 14px; text-align:center; color:#fff; font-weight:600;"> R$ 46</td>
-              <td style="padding:10px 14px; color:rgba(255,255,255,0.65);">4 voluntários × 24 encontros = R$ 4.378</td>
-            </tr>
-            <tr style="background:rgba(255,255,255,0.04);">
-              <td style="padding:10px 14px; color:rgba(255,255,255,0.85);">Garante lanche de 1 dia</td>
-              <td style="padding:10px 14px; text-align:center; color:#fff; font-weight:600;"> R$ 96</td>
-              <td style="padding:10px 14px; color:rgba(255,255,255,0.65);">20 estudantes + 4 voluntários × 24 encontros = R$ 2.294</td>
-            </tr>
-            <tr style="background:rgba(255,255,255,0.08);">
-              <td style="padding:10px 14px; color:rgba(255,255,255,0.85);">Todo material escolar</td>
-              <td style="padding:10px 14px; text-align:center; color:#fff; font-weight:600;"> R$ 136</td>
-              <td style="padding:10px 14px; color:rgba(255,255,255,0.65);">Para 20 estudantes (único)</td>
-            </tr>
-            <tr style="background:#060F3A;">
-              <td style="padding:10px 14px; color:rgba(255,255,255,0.9); font-weight:600;">Total — Projecto de Vida 2027</td>
-              <td style="padding:10px 14px; text-align:center; color:#FCC700; font-weight:700;"> R$ 6.808</td>
-              <td style="padding:10px 14px; color:rgba(255,255,255,0.4);">—</td>
-            </tr>
-            <tr style="background:transparent;">
-              <td colspan="3" style="padding:8px 14px; color:#fff; font-size:clamp(11px,0.9vw,13px); line-height:1.5;">* Valores referentes ao 1º semestre 2027 (Jan–Jun). &nbsp;·&nbsp; Montante convertido para MZN pela DCT-Youths, que arca com as taxas de conversão.</td>
-            </tr>
-          </tbody>
-        </table>
-        </div><!-- fim tabela -->
+
 
       </div><!-- fim coluna direita -->
 
@@ -1231,9 +1194,71 @@
     </div><!-- fim content -->
   </div><!-- fim wrapper -->
 </div><!-- fim slide-8 -->
+<!-- ════════════ SLIDE · COMO CONTRIBUIR ════════════ -->
+<div class="slide slide-8" data-slug="como-contribuir" data-title="Slide · Como Contribuir">
+  <div class="wrapper">
+    <div class="topbar">
+      <div class="logo">
+        <div class="logo-icon">
+          <img src="assets/logo.png" alt="D.C.T-Youths" width="36" height="36" style="object-fit:contain;">
+        </div>
+        <div class="logo-text">
+          <span class="logo-name">D.C.T-Youths</span>
+          <span class="logo-sub">Dreams Can Come True</span>
+        </div>
+      </div>
+      <div class="topbar-label">Proposta de Doação</div>
+    </div>
+    <div class="content" style="flex:1; display:flex; flex-direction:column; justify-content:center; gap:clamp(16px,2.4vh,26px); padding-bottom:clamp(28px,3.5vw,48px);">
+
+      <h2 style="font-size:clamp(26px,3.2vw,44px); color:#fff; margin:0; line-height:1.1;">COM R$ 340, [ARTIGO] <span style="color:#FCC700;">[EMPRESA]</span> JÁ AJUDA 1 JOVEM</h2>
+      <p style="font-size:clamp(14px,1.3vw,18px); color:#fff; margin:0; max-width:64ch;">Dividido pelos 20 estudantes da turma, o Projecto de Vida custa R$ 340 por jovem. Veja como cada parte do programa é coberta.</p>
+
+        <!-- ── Tabela compacta ── -->
+        <div style="padding-top:clamp(8px,1.2vh,14px); width:100%;">
+          <div style="font-size:clamp(10px,0.88vw,12px); font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:rgba(255,255,255,0.4); margin-bottom:7px;">Como contribuir</div>
+        <table style="width:100%; border-collapse:collapse; font-family:'Barlow',sans-serif; font-size:clamp(13px,1.3vw,19px);">
+          <thead>
+            <tr style="background:#1755D9;">
+              <th style="padding:14px 20px; text-align:left; color:#fff; font-weight:600; border-radius:6px 0 0 0;">Contribuindo com</th>
+              <th style="padding:14px 20px; text-align:center; color:#fff; font-weight:600; white-space:nowrap;">Valor</th>
+              <th style="padding:14px 20px; text-align:left; color:#fff; font-weight:600; border-radius:0 6px 0 0;">Impacto direto</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="background:rgba(255,255,255,0.08);">
+              <td style="padding:15px 20px; color:rgba(255,255,255,0.85);">Garante transporte de 1 voluntário por dia</td>
+              <td style="padding:15px 20px; text-align:center; color:#fff; font-weight:600;"> R$ 46</td>
+              <td style="padding:15px 20px; color:rgba(255,255,255,0.65);">4 voluntários × 24 encontros = R$ 4.378</td>
+            </tr>
+            <tr style="background:rgba(255,255,255,0.04);">
+              <td style="padding:15px 20px; color:rgba(255,255,255,0.85);">Garante lanche de 1 dia</td>
+              <td style="padding:15px 20px; text-align:center; color:#fff; font-weight:600;"> R$ 96</td>
+              <td style="padding:15px 20px; color:rgba(255,255,255,0.65);">20 estudantes + 4 voluntários × 24 encontros = R$ 2.294</td>
+            </tr>
+            <tr style="background:rgba(255,255,255,0.08);">
+              <td style="padding:15px 20px; color:rgba(255,255,255,0.85);">Todo material escolar</td>
+              <td style="padding:15px 20px; text-align:center; color:#fff; font-weight:600;"> R$ 136</td>
+              <td style="padding:15px 20px; color:rgba(255,255,255,0.65);">Para 20 estudantes (único)</td>
+            </tr>
+            <tr style="background:#060F3A;">
+              <td style="padding:15px 20px; color:rgba(255,255,255,0.9); font-weight:600;">Total — Projecto de Vida 2027</td>
+              <td style="padding:15px 20px; text-align:center; color:#FCC700; font-weight:700;"> R$ 6.808</td>
+              <td style="padding:15px 20px; color:rgba(255,255,255,0.4);">—</td>
+            </tr>
+            <tr style="background:transparent;">
+              <td colspan="3" style="padding:12px 20px; color:#fff; font-size:clamp(12px,1vw,15px); line-height:1.5;">* Valores referentes ao 1º semestre 2027 (Jan–Jun). &nbsp;·&nbsp; Montante convertido para MZN pela DCT-Youths, que arca com as taxas de conversão.</td>
+            </tr>
+          </tbody>
+        </table>
+        </div><!-- fim tabela -->
+
+    </div>
+  </div>
+</div><!-- fim slide como-contribuir -->
 
 <!-- ════════════ SLIDE 9 · VAMOS JUNTOS ════════════ -->
-<div class="slide slide-9">
+<div class="slide slide-9" data-slug="vamos-juntos" data-title="Slide · Vamos Juntos">
   <div class="wrapper">
     <div class="content" style="flex:1; display:flex; flex-direction:column; justify-content:center; padding-block:clamp(56px,7vw,96px);">
       <div style="max-width:446px;">
@@ -1345,16 +1370,15 @@
   btnNext.addEventListener('click', () => goTo(cur + 1));
 
   const basePath = window.location.pathname.replace(/\/index\.html$/, '').replace(/\/$/, '');
-  const slideSlugs = ['capa', 'contexto', 'projeto-de-vida', 'aprovacao', 'cronograma', 'sobre', 'depoimentos', 'parceria', 'vamos-juntos'];
-  const slideTitles = [
-    'Slide 1 · Capa', 'Slide 2 · Contexto', 'Slide 3 · Projeto de Vida',
-    'Slide 4 · Aprovação', 'Slide 5 · Cronograma', 'Slide 6 · Sobre a DCT',
-    'Slide 7 · Depoimentos', 'Slide 8 · Parceria', 'Slide 9 · Vamos Juntos',
-  ];
-  const slideRoutes = slideSlugs.map((slug, i) => ({
-    path: `${basePath}/${slug}`,
-    title: slideTitles[i],
-  }));
+  const slugByClass = {
+    'slide-1': 'capa', 'slide-2': 'contexto', 'slide-3': 'projeto-de-vida', 'slide-4': 'aprovacao',
+    'slide-5': 'cronograma', 'slide-6': 'sobre', 'slide-7': 'depoimentos',
+  };
+  const slideRoutes = slides.map((el, i) => {
+    const cls = Array.from(el.classList).find(c => slugByClass[c]);
+    const slug = el.dataset.slug || (cls && slugByClass[cls]) || ('slide-' + (i + 1));
+    return { path: `${basePath}/${slug}`, title: `Slide ${i + 1} · ${slug}` };
+  });
 
   function goTo(n) {
     if (n < 0 || n >= total) return;
