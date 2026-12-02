@@ -1,11 +1,12 @@
 import { NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
+import { DEFAULT_GOAL, DEFAULT_RAISED } from '@/lib/campaign'
 
 export const dynamic = 'force-dynamic'
 
 export async function GET() {
-  let goal = 6808
-  let raised = 0
+  let goal = DEFAULT_GOAL
+  let raised = DEFAULT_RAISED
   try {
     const campaign = await prisma.campaign.findUnique({ where: { id: 'main' } })
     if (campaign) {

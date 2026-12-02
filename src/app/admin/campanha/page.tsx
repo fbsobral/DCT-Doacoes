@@ -1,6 +1,7 @@
 import { prisma } from '@/lib/prisma'
 import { auth } from '@clerk/nextjs/server'
 import { revalidatePath } from 'next/cache'
+import { DEFAULT_GOAL, DEFAULT_RAISED } from '@/lib/campaign'
 
 export const dynamic = 'force-dynamic'
 
@@ -23,8 +24,8 @@ async function saveCampaign(formData: FormData) {
 
 export default async function CampanhaPage() {
   const campaign = await prisma.campaign.findUnique({ where: { id: 'main' } })
-  const goal = campaign?.goal ?? 6808
-  const raised = campaign?.raised ?? 0
+  const goal = campaign?.goal ?? DEFAULT_GOAL
+  const raised = campaign?.raised ?? DEFAULT_RAISED
   const pct = Math.min(100, Math.round((raised / goal) * 100))
 
   return (
