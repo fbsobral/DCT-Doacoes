@@ -6,6 +6,7 @@ const isPublicRoute = createRouteMatcher([
   '/:templateSlug/:proposalSlug',
   '/api/proposals/:id/pdf',
   '/api/template/pdf',
+  '/api/campaign',
 ])
 
 export default clerkMiddleware(async (auth, req) => {
