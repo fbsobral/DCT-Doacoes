@@ -81,7 +81,7 @@ export async function generateGenericSnapshot(): Promise<string> {
   )
 
   html = html.replace(
-    /COM R\$ 340, \[ARTIGO\] <span[^>]*>\[EMPRESA\]<\/span> JÁ AJUDA 1 JOVEM/,
+    /COM R\$ 340, \[ARTIGO\] <span[^>]*>\[EMPRESA\]<\/span> JÁ AJUDA 1 JOVEM/g,
     'COM R$ 340, SUA EMPRESA JÁ AJUDA 1 JOVEM'
   )
 
